@@ -1,0 +1,35 @@
+python decode.py --image_path ./asserts/1.png --private_key "Effiel tower" --public_key "a tree" --save_path ./output --num_steps 50
+python demo.py --image_path ./asserts/1.png --private_key "Effiel tower" --public_key "a tree" --save_path ./output --num_steps 50
+python encode.py --image_path ./asserts/1.png --private_key "Effiel tower" --public_key "a tree" --save_path ./output --num_steps 50
+python encode_clean.py --image_path ./asserts/1.png --secret_image ./output/original_torch.png --private_key "Effiel tower" --public_key "a tree" --save_path ./output --num_steps 50
+python decode_clean.py --image_path ./asserts/1.png --private_key "Effiel tower" --public_key "a tree" --save_path ./output --num_steps 50
+Metrics for changing important image
+Container Image Reconstruction (GT vs Reverse):
+2025-07-13 01:49:56,794 - INFO -   PSNR: 22.8376 ± 2.2968
+2025-07-13 01:49:56,794 - INFO -   SSIM: 0.7590 ± 0.0874
+2025-07-13 01:49:56,794 - INFO -   LPIPS: 0.1434 ± 0.0793
+Secret Image Reconstruction (Original vs Recovered):
+2025-07-13 22:58:46,334 - INFO -   PSNR: 27.4914 ± 3.1726
+2025-07-13 22:58:46,334 - INFO -   SSIM: 0.8062 ± 0.1032
+2025-07-13 22:58:46,334 - INFO -   LPIPS: 0.0225 ± 0.0098
+For original CROSS:
+2025-07-14 02:59:51,890 - INFO -   PSNR: 22.8513 ± 2.2848
+2025-07-14 02:59:51,890 - INFO -   SSIM: 0.7592 ± 0.0873
+2025-07-14 02:59:51,890 - INFO -   LPIPS: 0.1431 ± 0.0788
+Xu-net 
+    Results:
+
+    Mean accuracy: 53.75%
+    Sample variance: 28.98
+    Population variance: 26.56
+    Standard deviation: 5.38%
+YedroudjNet
+    Eval accuracy: 0.4808
+KeNet
+     AVG_Loss 0.7094, AVG_ACC: 64.0385 
+
+
+python encode_clean.py --image_path ./asserts/1.jpg --secret_image ./asserts/secret.jpg --private_key "an adult wolf with it's mouth open and tongue hanging out, standing in" --public_key "an adult fox with it's mouth open and tongue hanging out, standing in" --save_path ./output --num_steps 50
+python decode_clean.py --image_path ./asserts/1.jpg --private_key "an adult wolf with it's mouth open and tongue hanging out, standing in" --public_key "an adult fox with it's mouth open and tongue hanging out, standing in" --save_path ./output --num_steps 50
+python encode_clean.py --image_path ./asserts/2.png  --secret_image ./asserts/secret.jpg --private_key "a cat is sitting on the grass" --public_key "a tiger is sitting on the grass " --save_path ./output --num_steps 50
+python decode_clean.py --image_path ./asserts/2.png --private_key "a cat is sitting on the grass" --public_key "a tiger is sitting on the grass " --save_path ./output --num_steps 50
